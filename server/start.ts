@@ -66,7 +66,7 @@ if (dev) {
   app.use(express.static(path, { index: false }))
   app.get(/.*/, (_req, res) => {
     res.set('Cache-Control', 'no-store')
-    res.sendFile(join(path, 'index.html'))
+    res.sendFile('index.html', { root: path, cacheControl: false })
   })
 }
 servers.push(app.listen(port, local, () => console.log('Родня открыта на http://' + local + ':' + port)))
