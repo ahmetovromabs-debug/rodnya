@@ -27,7 +27,7 @@ export function archive(tree: Tree, pictures: Pictures) {
     }
   return Buffer.from(zipSync(files, { level: 5 }))
 }
-function unpack(bytes: Buffer): Record<string, Uint8Array> {
+export function unpack(bytes: Buffer): Record<string, Uint8Array> {
   let total = 0,
     n = 0
   try {

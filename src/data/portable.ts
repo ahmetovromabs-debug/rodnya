@@ -2,6 +2,8 @@ import type { Tree } from './model'
 export type Portable = {
   tree: Tree
   photos: Record<string, string>
+  thumbnails?: Record<string, string>
+  published?: boolean
   focus: string
   all: boolean
   editable?: boolean

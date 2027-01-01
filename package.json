@@ -13,8 +13,10 @@
     "dev": "tsx server/start.ts --dev",
     "start": "tsx server/start.ts",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build && tsx scripts/pages.ts",
     "test": "tsx --test tests/*.test.ts",
-    "test:browser": "tsx tests/browser.ts"
+    "test:browser": "tsx tests/browser.ts",
+    "test:pages": "tsx tests/pages.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.1",

@@ -217,7 +217,11 @@ export function More({ show, close }: DialogProps) {
     <Modal title="Меню дерева" close={close}>
       <div className="menu-list">
         {entries
-          .filter((x) => x[4] && (!portable || ['options', 'help'].includes(x[0])))
+          .filter(
+            (x) =>
+              x[4] &&
+              (!portable || ['options', 'help'].includes(x[0]) || (portable.published && x[0] === 'export')),
+          )
           .map(([k, Icon, title, hint]) => (
             <button key={k} className="line-action" onClick={() => show(k)}>
               <Icon />

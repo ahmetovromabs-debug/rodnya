@@ -158,7 +158,9 @@ export function searchPeople(people: Person[], q: string) {
     .map(({ p }) => p)
 }
 export const photoUrl = (id: string, size: 'thumb' | 'screen' | 'original' = 'thumb') =>
-  portable ? portable.photos[id] : '/api/photo/' + encodeURIComponent(id) + '/' + size
+  portable
+    ? ((size === 'thumb' ? portable.thumbnails?.[id] : undefined) ?? portable.photos[id])
+    : '/api/photo/' + encodeURIComponent(id) + '/' + size
 export const relationOptions = [
   ['father', 'Отец', 'отца', 'male'],
   ['mother', 'Мать', 'мать', 'female'],

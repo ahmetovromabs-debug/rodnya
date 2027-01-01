@@ -43,6 +43,7 @@ import { Directory, PhotoViewer } from './ui/Directory'
 import { Trees, NameForm, More, Share, Revisions } from './ui/Access'
 import { portable } from './data/portable'
 import { ExportDialog, ImportDialog } from './ui/Transfer'
+import { PublishedDownloads, PublishedShare } from './ui/Published'
 import { Choices, Editor, RemovePerson } from './ui/Editor'
 
 const tabs = [
@@ -212,7 +213,7 @@ export function App() {
     >
       <header className="header">
         <button className="logo" onClick={() => center(tree.home)} title="К началу дерева">
-          <img src="/mark.svg" alt="" width="39" height="41" />
+          <img src={portable?.published ? './mark.svg' : '/mark.svg'} alt="" width="39" height="41" />
           Родня
         </button>
         <nav className="nav" aria-label="Разделы">
@@ -245,12 +246,12 @@ export function App() {
               <FileDown />
               <span>Сохранить файл</span>
             </button>
-          ) : portable ? (
+          ) : portable && !portable.published ? (
             <button className="btn quiet share" title="О файле" onClick={() => show('help')}>
               <LockKeyhole />
               <span>Копия для просмотра</span>
             </button>
-          ) : owner ? (
+          ) : owner || portable?.published ? (
             <button className="btn primary share" aria-label="Поделиться" onClick={() => show('share')}>
               <Share2 />
               <span>Поделиться</span>
@@ -346,7 +347,7 @@ export function App() {
             />
           ) : (
             <div className="empty-start">
-              <img src="/mark.svg" width={60} alt="" />
+              <img src={portable?.published ? './mark.svg' : '/mark.svg'} width={60} alt="" />
               <h1>{edit ? 'С кого начнём?' : 'Это древо пока пусто'}</h1>
               {edit && (
                 <>
@@ -371,8 +372,12 @@ export function App() {
             <IconButton className="float" label="Как управлять деревом" onClick={() => show('help')}>
               <HelpCircle />
             </IconButton>
-            {!portable && current && (
-              <button className="btn float download-trigger" onClick={() => show('export')}>
+            {(!portable || portable.published) && current && (
+              <button
+                className="btn float download-trigger"
+                aria-label="Скачать"
+                onClick={() => show('export')}
+              >
                 <FileDown />
                 <span>Скачать</span>
               </button>
@@ -463,6 +468,10 @@ export function App() {
         <NameForm {...dialogs} mode={dialog} />
       )}
       {dialog === 'more' && <More {...dialogs} />}
+      {dialog === 'share' && portable?.published && (
+        <PublishedShare close={close} personId={position.profile || selectedPerson?.id} />
+      )}
+      {dialog === 'export' && portable?.published && <PublishedDownloads close={close} />}
       {dialog === 'share' && owner && (
         <Share
           close={close}
@@ -629,9 +638,11 @@ export function App() {
         <Modal title="Управление деревом" close={close}>
           {portable && (
             <p className="notice-box">
-              {edit
-                ? 'Ты редактируешь отдельную копию. Сохрани файл, чтобы передать изменения семье.'
-                : 'Это копия для просмотра. Изменения в исходном дереве сюда не попадают.'}
+              {portable.published
+                ? 'Здесь можно смотреть всё дерево. Чтобы добавить родственников, выбери «Скачать» и открой копию для редактирования.'
+                : edit
+                  ? 'Ты редактируешь отдельную копию. Сохрани файл, чтобы передать изменения семье.'
+                  : 'Это копия для просмотра. Изменения в исходном дереве сюда не попадают.'}
             </p>
           )}
           <div className="guide">
