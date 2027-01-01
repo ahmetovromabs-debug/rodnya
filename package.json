@@ -1,0 +1,52 @@
+{
+  "name": "rodnya",
+  "description": "Семейное дерево и фотографии",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:ahmetovromabs-debug/rodnya",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx server/start.ts --dev",
+    "start": "tsx server/start.ts",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "tsx tests/browser.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.1",
+    "@fontsource/pt-serif": "^6.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "image-size": "^2.4.0",
+    "lucide-react": "^1.98.0",
+    "pdfkit": "^0.22.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "svg-to-pdfkit": "^0.1.8",
+    "tsx": "^4.23.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/svg-to-pdfkit": "^0.1.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsqr": "^1.4.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
